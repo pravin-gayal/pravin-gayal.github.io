@@ -1,466 +1,734 @@
 <!DOCTYPE html>
-<!--[if lt IE 8 ]>
-<html class="no-js ie ie7"
-      lang="en"> <![endif]-->
-<!--[if IE 8 ]>
-<html class="no-js ie ie8"
-      lang="en"> <![endif]-->
-<!--[if (gte IE 8)|!(IE)]><!-->
-<html class="no-js"
-      lang="en"> <!--<![endif]-->
+<html lang="en" class="scroll-smooth">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pravin Gayal | Principal Software Engineer</title>
+    <meta name="description" content="Principal Software Engineer with 12+ years of experience building large-scale healthcare platforms. Specializing in distributed systems, microservices, and AI-powered solutions.">
+    <meta name="author" content="Pravin Gayal">
 
-    <!--- Basic Page Needs
-    ================================================== -->
-    <meta charset="utf-8">
-    <title>Pravin Gayal</title>
-    <meta name="description"
-          content="">
-    <meta name="author"
-          content="">
+    <!-- Open Graph -->
+    <meta property="og:title" content="Pravin Gayal | Principal Software Engineer">
+    <meta property="og:description" content="Building large-scale healthcare platforms serving 1M+ participants">
+    <meta property="og:type" content="website">
 
-    <!-- Mobile Specific Metas
-    ================================================== -->
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1, maximum-scale=1">
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="favicon.png">
 
-    <!-- CSS
-    ================================================== -->
-    <link rel="stylesheet"
-          href="css/default.css">
-    <link rel="stylesheet"
-          href="css/layout.css">
-    <link rel="stylesheet"
-          href="css/media-queries.css">
-    <link rel="stylesheet"
-          href="css/magnific-popup.css">
-    <link rel="stylesheet"
-          href="css/skill.css">
-
-    <!-- Script
-    ================================================== -->
-    <script src="js/modernizr.js"></script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        (function (i, s, o, g, r, a, m) {
-            i['GoogleAnalyticsObject'] = r;
-            i[r] = i[r] || function () {
-                (i[r].q = i[r].q || []).push(arguments)
-            }, i[r].l = 1 * new Date();
-            a = s.createElement(o),
-                m = s.getElementsByTagName(o)[0];
-            a.async = 1;
-            a.src = g;
-            m.parentNode.insertBefore(a, m)
-        })(window, document, 'script', 'https://www.google-analytics.com/analytics.js', 'ga');
-
-        ga('create', 'UA-97404127-1', 'auto');
-        ga('send', 'pageview');
-
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
     </script>
 
-    <!-- Favicons
-     ================================================== -->
-    <link rel="shortcut icon"
-          href="favicon.png">
-    <link rel="stylesheet"
-          href="css/font-awesome/css/font-awesome.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
+    <style>
+        html {
+            font-family: 'Inter', system-ui, sans-serif;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0d9488 0%, #0891b2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.15);
+        }
+        .dark .card-hover:hover {
+            box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.4);
+        }
+    </style>
 </head>
 
-<body>
+<body class="bg-gray-50 text-gray-900 dark:bg-gray-900 dark:text-gray-100 transition-colors duration-300">
 
-<!-- Header
-================================================== -->
-<header id="home">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-900/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="text-xl font-semibold text-gray-900 dark:text-white">
+                    PG
+                </a>
 
-    <nav id="nav-wrap">
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-gray-600 hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400 transition-colors">About</a>
+                    <a href="#experience" class="text-gray-600 hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400 transition-colors">Experience</a>
+                    <a href="#skills" class="text-gray-600 hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400 transition-colors">Skills</a>
+                    <a href="#projects" class="text-gray-600 hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400 transition-colors">Projects</a>
+                    <a href="#blog" class="text-gray-600 hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400 transition-colors">Blog</a>
+                    <a href="#contact" class="text-gray-600 hover:text-primary-600 dark:text-gray-300 dark:hover:text-primary-400 transition-colors">Contact</a>
 
-        <a class="mobile-btn"
-           href="#nav-wrap"
-           title="Show navigation">Show navigation</a>
-        <a class="mobile-btn"
-           href="#"
-           title="Hide navigation">Hide navigation</a>
+                    <!-- Dark Mode Toggle -->
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                        <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/>
+                        </svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                        </svg>
+                    </button>
+                </div>
 
-        <ul id="nav"
-            class="nav">
-            <li class="current"><a class="smoothscroll"
-                                   href="#home">Home</a></li>
-            <li><a class="smoothscroll"
-                   href="#about">About</a></li>
-            <li><a class="smoothscroll"
-                   href="#resume">Resume</a></li>
-            <li><a class="smoothscroll"
-                   href="#contact">Contact</a></li>
-        </ul> <!-- end #nav -->
-
-    </nav> <!-- end #nav-wrap -->
-
-    <div class="row banner">
-        <div class="banner-text">
-            <h1 class="responsive-headline">Pravin Gayal</h1>
-            <h3>I'm an <span>Application Architect</span> with 8+ years of experience in designing and developing the enterprise applications in healthcare domain.
-                <br>More <a class="smoothscroll"
-                            href="#about"><u>about me</u></a> below</h3>
-            <hr/>
-            <ul class="social">
-                <li><a target="_blank" href="https://www.linkedin.com/in/pravin-gayal"><i class="fa fa-linkedin"></i></a>
-                </li>
-                <li><a target="_blank" href="https://github.com/pravin-gayal"><i class="fa fa-github"></i></a></li>
-                <li><a target="_blank" href="https://leetcode.com/pravin-gayal/"><i class="fa fa-code"></i></a></li>
-            </ul>
-        </div>
-    </div>
-
-    <p class="scrolldown">
-        <a class="smoothscroll"
-           href="#about"><i class="icon-down-circle"></i></a>
-    </p>
-
-</header> <!-- Header End -->
-
-
-<!-- About Section
-================================================== -->
-<section id="about">
-
-    <div class="row">
-
-        <div class="three columns">
-
-            <img class="profile-pic"
-                 src="images/profilepic.jpeg"
-                 alt=""/>
-
-        </div>
-
-        <div class="nine columns main-col">
-
-            <h2>About Me</h2>
-
-            <p>I'm a Master's Student in Computer Science at Arizona State University with a predilection towards Data
-               Science, Algorithms and System Software. I completed my undergraduate from College of Engineering, Pune
-               with Information Technology as my major. During this time my primary area of focus was Data Structures
-               and Algorithms, Operating Systems and Computer Networks.<br/><br/>
-
-               Prior to my master's I worked for 2 years as System Software Engineer at Nvidia wherein I developed,
-               maintained and optimized the code as owner for the crucial component-I2C which is vital for the working
-               of the display driver. I was also summer Intern at Credit Suisse wherein I developed a Java-based
-               application to automate manual based testing in Prime View module. My core competencies are C, Java,
-               Python and Operating Systems
-            </p>
-
-            <p>
-            <div class="columns download">
-                <a href="/resume/pravin_gayal_resume.pdf"
-                   class="button"><i class="fa fa-download"></i>Download Resume</a>
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center space-x-4">
+                    <button id="theme-toggle-mobile" class="p-2 rounded-lg bg-gray-100 dark:bg-gray-800">
+                        <svg class="w-5 h-5 hidden dark:block" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/>
+                        </svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/>
+                        </svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
-            </p>
 
-        </div> <!-- end .main-col -->
-
-    </div>
-
-</section> <!-- About Section End-->
-
-
-<!-- Resume Section
-================================================== -->
-<section id="resume">
-    <!-- Work
-    ----------------------------------------------- -->
-    <div class="row work">
-
-        <div class="three columns header-col">
-            <h1><span>Work</span></h1>
-        </div>
-
-        <div class="nine columns main-col">
-
-            <div class="row item">
-
-                <div class="twelve columns">
-                    <h3><a target="_blank" href="https://www.vibrenthealth.com/"
-                           style="color: #313131"> Vibrent Health, Fairfax VA</a></h3>
-                    <p class="info">Application Architect <span>&bull;</span> <em class="date">April 2020 - Present</em></p>
-
-                    <p>
-                        •	Currently responsible for providing technical and management guidance to all departments, work closely with Product Managers and assists in the development of the project roadmap, provide accurate estimates to management for development team’s work and work with development teams to ensure compliance.
-                        <br>•	Designed and implemented a module parser to convert external survey format like Qualtrics and REDCap to Vibrent format which reduced survey configuration from 3+ weeks to few hours saving almost year worth of time for upcoming programs.
-                        <br>•	Worked on Single Sign On (SSO) using Keycloak and helped ops to setup infrastructure.
-                    </p>
-
-                    <p class="info">Senior Software Engineer II <span>&bull;</span> <em class="date">May 2018 - March 2020</em></p>
-
-                    <p>
-                        •	Worked on same product with some additional responsibilities like technical architecture, team lead.
-                        <br>•	With vast product knowledge of more than 6+ years, worked extensively with business and marketing teams for convert business requirements into technical/architectural design.
-                        <br>•	Lead the team of 5 people and achieved significant amount of growth in team deliverables
-                        <br>•	Designed and developed product’s most complex module for efficient patient engagement
-                        <br>•	Worked on end-to-end integration of EHR data sharing with different EHR providers
-                        <br>•	Worked on CI/CD pipeline with Docker and Kubernetes
-                        <br>•	Also worked on data pipeline and Master Data Management (MDM) strategies, also worked on writing ETLs for data migrations, used Jupyter Notebook with Data Science Python libraries
-
-                    </p>
-
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <div class="flex flex-col space-y-3">
+                    <a href="#about" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 py-2">About</a>
+                    <a href="#experience" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 py-2">Experience</a>
+                    <a href="#skills" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 py-2">Skills</a>
+                    <a href="#projects" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 py-2">Projects</a>
+                    <a href="#blog" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 py-2">Blog</a>
+                    <a href="#contact" class="text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 py-2">Contact</a>
                 </div>
-
-            </div> <!-- item end -->
-
-            <div class="row item">
-
-                <div class="twelve columns">
-
-                    <h3>Vignet IT Solution Pvt. Ltd, Pune India</h3>
-                    <p class="info">Senior Software Engineer <span>&bull;</span> <em class="date">April 2017 - May 2018</em></p>
-                    <p>
-                        •	Involved in requirement analysis, designing, creating strategies to build innovative software design
-                        <br>•	Worked as full stack developer on Spring and Angular, also worked as Android developer
-                        <br>•	Involved in performance and load testing, performance optimization
-                        <br>•	Awarded as “Vignet Victor” the best employee for year 2015
-                        <br>•	The project is designed to allow Primary Care Physicians (PCP) working in underserved areas without access to a dermatologist’s care a conduit to consultations from volunteer dermatologists online. PCP can submit details about dermatologic condition to system then linked dermatologist(s) will get notified and can response to PCP to assist the patient
-                    </p>
-
-                    <p class="info">Software Engineer <span>&bull;</span> <em class="date">July 2013 - March 2017</em></p>
-                    <p>
-                        • Started off a career as an Android application developer and later moved to a full-stack role to build RESTful APIs for the same app
-                        <br>• During the full-stack role mainly focused on android app development, web app development using AngularJs and backend services with Spring/Spring Boot, Hibernate
-                        <br>• Developed a reusable library to fetch measurement data from Oximeter, and Blood Pressure meter (Omron/Nonin) over Bluetooth which can easily be integrated with the android app 
-                        <br>• In limited duration, developed a framework based on JMeter to speed up the performance and load testing which saved 6 months’ worth of time for 1 FTE
-                        <br>• Awarded as “Vignet Victor” the best employee for the year 2015
-
-                    </p>
-                </div>
-
-            </div> <!-- item end -->
-        </div> <!-- main-col end -->
-
-    </div> <!-- End Work -->
-
-    <!-- Education
-    ----------------------------------------------- -->
-    <div class="row education">
-
-        <div class="three columns header-col">
-            <h1><span>Education</span></h1>
+            </div>
         </div>
+    </nav>
 
-        <div class="nine columns main-col">
-            <div class="row item">
-                <div class="twelve columns">
-                    <h3><a href="http://www.coep.org.in/"
-                           style="color: #313131">College Of Engineering Pune (CoEP)</a></h3>
-                    <p class="info">B.Tech Degree in Information Technology <span>&bull;</span> <em class="date">May 2013</em>
-                    </p>
-
-                    <p>
-                        Completed my Undergrad with focus on Information Technology.
-                    </p>
-
-                </div>
-
-            </div> <!-- item end -->
-
-        </div> <!-- main-col end -->
-
-    </div> <!-- End Education -->
-
-    <!-- Certifications
-    ----------------------------------------------- -->
-    <div class="row education">
-
-        <div class="three columns header-col">
-            <h1><span>Certifications</span></h1>
-        </div>
-
-        <div class="nine columns main-col">
-            <div class="row item">
-                <div class="twelve columns">
-                    <h3><a target="_blank" href="https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/"
-                           style="color: #313131">Certified Kubernetes Application Developer</a></h3>
-                    <p class="info">CKAD <span>&bull;</span> <em class="date">May 2021</em> </p>
-                    <p>
-                        Cleared Certified Kubernetes Application Developer (CKAD) certification with <span>93%</span> score.
-                        Please check certificate <a target="_blank" href="https://www.credly.com/badges/b00fe5ce-2363-41d1-8d74-0d2a74919938?source=linked_in_profile"><u>here</u></a>
-                    </p>
-                </div>
-            </div> <!-- item end -->
-        </div> <!-- main-col end -->
-    </div> <!-- End Certifications -->
-
-    <!-- Skills
-    ----------------------------------------------- -->
-    <div class="row skill">
-
-        <div class="three columns header-col">
-            <h1><span>Skills</span></h1>
-        </div>
-
-        <div class="nine columns main-col">
-
-
-            <div class="skillbar clearfix "
-                 data-percent="95%">
-                <div class="skillbar-title"
-                     style="background: #d35400;"><span>Java</span></div>
-                <div class="skillbar-bar"
-                     style="background: #e67e22;"></div>
-                <div class="skill-bar-percent">95%</div>
-            </div> <!-- End Skill Bar -->
-
-            <div class="skillbar clearfix "
-                 data-percent="85%">
-                <div class="skillbar-title"
-                     style="background: #2980b9;"><span>Python</span></div>
-                <div class="skillbar-bar"
-                     style="background: #3498db;"></div>
-                <div class="skill-bar-percent">85%</div>
-            </div> <!-- End Skill Bar -->
-
-            <div class="skillbar clearfix "
-                 data-percent="75%">
-                <div class="skillbar-title"
-                     style="background: #2c3e50;"><span>Javascript</span></div>
-                <div class="skillbar-bar"
-                     style="background: #2c3e50;"></div>
-                <div class="skill-bar-percent">75%</div>
-            </div> <!-- End Skill Bar -->
-
-            <div class="skillbar clearfix "
-                 data-percent="50%">
-                <div class="skillbar-title"
-                     style="background: #46465e;"><span>GoLang</span></div>
-                <div class="skillbar-bar"
-                     style="background: #5a68a5;"></div>
-                <div class="skill-bar-percent">50%</div>
-            </div> <!-- End Skill Bar -->
-
-            <div class="skillbar clearfix "
-                 data-percent="95%">
-                <div class="skillbar-title"
-                     style="background: #333333;"><span>MySQL</span></div>
-                <div class="skillbar-bar"
-                     style="background: #525252;"></div>
-                <div class="skill-bar-percent">95%</div>
-            </div> <!-- End Skill Bar -->
-
-            <div class="skillbar clearfix "
-                 data-percent="60%">
-                <div class="skillbar-title"
-                     style="background: #27ae60;"><span>HTML/CSS</span></div>
-                <div class="skillbar-bar"
-                     style="background: #2ecc71;"></div>
-                <div class="skill-bar-percent">60%</div>
-            </div> <!-- End Skill Bar -->
-
-            <div class="skillbar clearfix "
-                 data-percent="70%">
-                <div class="skillbar-title"
-                     style="background: #124e8c;"><span>PostgreSQL</span></div>
-                <div class="skillbar-bar"
-                     style="background: #4288d0;"></div>
-                <div class="skill-bar-percent">70%</div>
-            </div> <!-- End Skill Bar -->
-
-        </div> <!-- main-col end -->
-
-    </div> <!-- End skills -->
-
-</section> <!-- Resume Section End-->
-
-
-<!-- Contact Section
-================================================== -->
-<section id="contact">
-    <div class="row">
-        <div class="eight columns">
-            <form action="https://formspree.io/f/mayvpnnq"
-                  method="post">
-                <fieldset>
-                    <div>
-                        <label for="email">Email <span class="required">*</span></label>
-                        <input type="email"
-                               value=""
-                               size="35"
-                               id="email"
-                               name="email">
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center pt-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <!-- Profile Image -->
+                <div class="flex-shrink-0">
+                    <div class="relative">
+                        <div class="w-48 h-48 md:w-56 md:h-56 rounded-full overflow-hidden ring-4 ring-primary-500/20 dark:ring-primary-400/20">
+                            <img src="images/profilepic.jpeg" alt="Pravin Gayal" class="w-full h-full object-cover">
+                        </div>
+                        <div class="absolute -bottom-2 -right-2 w-12 h-12 bg-primary-500 rounded-full flex items-center justify-center">
+                            <span class="text-white text-lg">12+</span>
+                        </div>
                     </div>
-                    <div>
-                        <label for="message">Message <span class="required">*</span></label>
-                        <textarea cols="50"
-                                  rows="10"
-                                  id="message"
-                                  name="message"></textarea>
-                    </div>
+                </div>
 
-                    <div>
-                        <button class="submit">Submit</button>
-                        <span id="image-loader">
-                        <img alt=""
-                             src="images/loader.gif">
-                     </span>
-                    </div>
+                <!-- Hero Content -->
+                <div class="text-center md:text-left">
+                    <p class="text-primary-600 dark:text-primary-400 font-medium mb-2">Hello, I'm</p>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white mb-4">
+                        Pravin Gayal
+                    </h1>
+                    <h2 class="text-xl sm:text-2xl lg:text-3xl font-medium text-gray-600 dark:text-gray-300 mb-6">
+                        Principal Software Engineer
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 max-w-xl mb-8">
+                        Engineering scalable healthcare platforms that serve <span class="text-primary-600 dark:text-primary-400 font-semibold">1M+ participants</span> and process <span class="text-primary-600 dark:text-primary-400 font-semibold">96M+ events</span>. Passionate about leveraging AI to solve complex health and interoperability challenges.
+                    </p>
 
-                </fieldset>
-            </form> <!-- Form End -->
+                    <!-- Social Links -->
+                    <div class="flex items-center justify-center md:justify-start gap-4">
+                        <a href="https://linkedin.com/in/pravin-gayal" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center gap-2 px-5 py-2.5 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-lg hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                            LinkedIn
+                        </a>
+                        <a href="https://github.com/pravin-gayal" target="_blank" rel="noopener noreferrer"
+                           class="flex items-center gap-2 px-5 py-2.5 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-lg hover:border-gray-400 dark:hover:border-gray-500 transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 hidden md:block">
+                <a href="#about" class="flex flex-col items-center text-gray-400 hover:text-primary-500 transition-colors">
+                    <span class="text-sm mb-2">Scroll</span>
+                    <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                </a>
+            </div>
         </div>
-        <div class="four columns">
-            <div class="columns contact-details">
-                <h2>Contact Details</h2>
-                <p class="address">
-                    <span>Pravin Gayal</span><br>
-                    <span>Fairfax, VA 22030 US<br></span>
-                    <span>(571)&nbsp;435-3954</span><br>
-                    <a href="mailto:gayalpravin777@gmail.com"><i class="fa fa-mobile-phone"></i>
-                        <u>gayalpravin777@gmail.com</u></a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white dark:bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">About Me</h2>
+                <div class="w-20 h-1 bg-primary-500 mx-auto"></div>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                    I'm a <strong class="text-gray-900 dark:text-white">Principal Software Engineer</strong> and <strong class="text-gray-900 dark:text-white">Application Architect</strong> with over 12 years of experience building large-scale, cloud-native platforms in the <strong class="text-gray-900 dark:text-white">healthcare domain</strong>.
+                </p>
+                <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-6">
+                    I specialize in distributed systems, microservices, event-driven architectures, and high-throughput data pipelines. My work has directly contributed to HIPAA-compliant, patient-facing systems that serve over 1 million participants and ingest 96+ million events with near real-time analytics.
+                </p>
+                <p class="text-lg text-gray-600 dark:text-gray-300 leading-relaxed mb-8">
+                    I'm passionate about how technology companies are solving the most critical healthcare challenges today, leveraging AI to improve health outcomes, data interoperability, and digital integration. I thrive at the intersection of complex technical problems and meaningful impact.
                 </p>
 
+                <!-- Quick Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-12">
+                    <div class="text-center p-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+                        <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">12+</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Years Experience</div>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+                        <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">1M+</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Users Served</div>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+                        <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">20+</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Engineers Mentored</div>
+                    </div>
+                    <div class="text-center p-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl">
+                        <div class="text-3xl font-bold text-primary-600 dark:text-primary-400">$39M</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">NIH Award</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">Experience</h2>
+                <div class="w-20 h-1 bg-primary-500 mx-auto"></div>
             </div>
 
+            <div class="max-w-4xl mx-auto">
+                <!-- Timeline -->
+                <div class="relative">
+                    <!-- Timeline Line -->
+                    <div class="absolute left-0 md:left-1/2 transform md:-translate-x-px h-full w-0.5 bg-gray-200 dark:bg-gray-700"></div>
 
-        </div> <!-- end row -->
+                    <!-- Experience Item 1 -->
+                    <div class="relative mb-12">
+                        <div class="flex flex-col md:flex-row items-start">
+                            <div class="flex-1 md:text-right md:pr-12 mb-4 md:mb-0">
+                                <span class="inline-block px-3 py-1 text-sm font-medium text-primary-600 dark:text-primary-400 bg-primary-50 dark:bg-primary-900/30 rounded-full mb-2">Aug 2025 - Present</span>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Principal Software Engineer</h3>
+                                <p class="text-primary-600 dark:text-primary-400 font-medium">Vibrent Health</p>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-primary-500 rounded-full border-4 border-white dark:border-gray-900"></div>
+                            <div class="flex-1 md:pl-12 ml-6 md:ml-0">
+                                <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Lead architecture for participant engagement platforms used by 1M+ research participants across NIH-funded programs
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Own technical roadmap for two cross-functional scrum teams, balancing delivery with reliability and tech debt reduction
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Drive GenAI-powered agents for health survey generation and workflow automation
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
 
+                    <!-- Experience Item 2 -->
+                    <div class="relative mb-12">
+                        <div class="flex flex-col md:flex-row items-start">
+                            <div class="flex-1 md:text-right md:pr-12 mb-4 md:mb-0">
+                                <span class="inline-block px-3 py-1 text-sm font-medium text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 rounded-full mb-2">Apr 2020 - Jul 2025</span>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Application Architect</h3>
+                                <p class="text-primary-600 dark:text-primary-400 font-medium">Vibrent Health</p>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded-full border-4 border-white dark:border-gray-900"></div>
+                            <div class="flex-1 md:pl-12 ml-6 md:ml-0">
+                                <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Mentored 20+ engineers via design reviews and hands-on debugging, reducing architecture issues by ~40%
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Engineered data pipeline ingesting 96M+ events, reducing data latency by 60%
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Led monolith-to-microservices migration with Kafka, improving query performance by ~70%
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Designed AI-powered Email & SMS campaign platform improving engagement rates by ~75%
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
 
-    </div>
+                    <!-- Experience Item 3 -->
+                    <div class="relative mb-12">
+                        <div class="flex flex-col md:flex-row items-start">
+                            <div class="flex-1 md:text-right md:pr-12 mb-4 md:mb-0">
+                                <span class="inline-block px-3 py-1 text-sm font-medium text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 rounded-full mb-2">May 2018 - Mar 2020</span>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Senior Software Engineer II</h3>
+                                <p class="text-primary-600 dark:text-primary-400 font-medium">Vibrent Health</p>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded-full border-4 border-white dark:border-gray-900"></div>
+                            <div class="flex-1 md:pl-12 ml-6 md:ml-0">
+                                <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Architected React web app and microservices that helped secure $39M NIH All of Us Research Program award
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Led team of 7 engineers, increasing sprint velocity by ~70%
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Built SMART on FHIR framework integrating with 29,000+ health systems
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
 
-</section> <!-- Contact Section End-->
-
-
-<!-- footer
-================================================== -->
-<footer>
-
-    <div class="row">
-
-        <div class="twelve columns">
-            <ul class="copyright">
-                <li>Credits <a title="Styleshout"
-                               href="http://www.styleshout.com/">Styleshout</a></li>
-            </ul>
-
+                    <!-- Experience Item 4 -->
+                    <div class="relative">
+                        <div class="flex flex-col md:flex-row items-start">
+                            <div class="flex-1 md:text-right md:pr-12 mb-4 md:mb-0">
+                                <span class="inline-block px-3 py-1 text-sm font-medium text-gray-600 dark:text-gray-400 bg-gray-100 dark:bg-gray-800 rounded-full mb-2">Jul 2013 - May 2018</span>
+                                <h3 class="text-xl font-bold text-gray-900 dark:text-white">Software Engineer → Senior</h3>
+                                <p class="text-primary-600 dark:text-primary-400 font-medium">Vignet IT Solutions</p>
+                            </div>
+                            <div class="absolute left-0 md:left-1/2 transform -translate-x-1/2 w-4 h-4 bg-gray-300 dark:bg-gray-600 rounded-full border-4 border-white dark:border-gray-900"></div>
+                            <div class="flex-1 md:pl-12 ml-6 md:ml-0">
+                                <ul class="space-y-2 text-gray-600 dark:text-gray-300">
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        One of first 10 engineers, contributing to foundational architecture and core APIs
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Built Kafka-based event streaming processing 5M+ events/hour
+                                    </li>
+                                    <li class="flex items-start">
+                                        <span class="text-primary-500 mr-2">-</span>
+                                        Optimized SQL queries reducing dashboard load time from 30s to 4s
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
+    </section>
 
-        <div id="go-top"><a class="smoothscroll"
-                            title="Back to Top"
-                            href="#home"><i class="icon-up-open"></i></a></div>
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-white dark:bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">Technical Expertise</h2>
+                <div class="w-20 h-1 bg-primary-500 mx-auto"></div>
+            </div>
 
-    </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Languages -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Languages</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Java</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Python</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">JavaScript</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">SQL</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Go</span>
+                    </div>
+                </div>
 
-</footer> <!-- Footer End-->
+                <!-- Backend -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Backend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Spring Boot</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Kafka</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Redis</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">REST APIs</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Hibernate</span>
+                    </div>
+                </div>
 
-<!-- Java Script
-================================================== -->
-<script src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script>
-<script>window.jQuery || document.write('<script src="js/jquery-1.10.2.min.js"><\/script>')</script>
-<script type="text/javascript"
-        src="js/jquery-migrate-1.2.1.min.js"></script>
+                <!-- Frontend -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Frontend</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">React.js</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Node.js</span>
+                    </div>
+                </div>
 
-<script src="js/jquery.flexslider.js"></script>
-<script src="js/waypoints.js"></script>
-<script src="js/jquery.fittext.js"></script>
-<script src="js/magnific-popup.js"></script>
-<script src="js/init.js"></script>
+                <!-- Data -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Data</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">MySQL</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Snowflake</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">OpenSearch</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">NoSQL</span>
+                    </div>
+                </div>
 
+                <!-- Cloud & DevOps -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Cloud & DevOps</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">AWS</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Docker</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Kubernetes</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">CI/CD</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">Grafana</span>
+                    </div>
+                </div>
+
+                <!-- Healthcare & Standards -->
+                <div class="p-6 bg-gray-50 dark:bg-gray-700/50 rounded-xl card-hover">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center mr-3">
+                            <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white">Healthcare</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">FHIR</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">SMART on FHIR</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">EHR Integration</span>
+                        <span class="px-3 py-1 text-sm bg-white dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full">HIPAA</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Certification Badge -->
+            <div class="mt-12 text-center">
+                <div class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-primary-500 to-cyan-500 text-white rounded-full">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/>
+                    </svg>
+                    Certified Kubernetes Application Developer (CKAD)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">Side Projects</h2>
+                <div class="w-20 h-1 bg-primary-500 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm card-hover">
+                    <div class="h-2 bg-gradient-to-r from-primary-500 to-cyan-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-primary-100 dark:bg-primary-900/50 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Slack Chatbot for Documentation</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                            LLM-powered Slack chatbot using Mistral AI, LangChain, and RAG to enable engineers to query internal documentation, reducing manual search time.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">Mistral AI</span>
+                            <span class="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">LangChain</span>
+                            <span class="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">RAG</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm card-hover">
+                    <div class="h-2 bg-gradient-to-r from-cyan-500 to-blue-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-cyan-100 dark:bg-cyan-900/50 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-cyan-600 dark:text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">Grafana Plugins for Geospatial Data</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                            Custom Grafana plugins integrating OpenSearch and Google Maps for real-time geospatial data visualization and monitoring dashboards.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">Grafana</span>
+                            <span class="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">OpenSearch</span>
+                            <span class="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">Google Maps</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-sm card-hover">
+                    <div class="h-2 bg-gradient-to-r from-blue-500 to-indigo-500"></div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900/50 rounded-lg flex items-center justify-center">
+                                <svg class="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900 dark:text-white mb-2">DMV Violation & Payment App</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm mb-4">
+                            Android app for automated violation detection using ML, fine payments via Stripe, SMS notifications via Twilio, and real-time vehicle tracking.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">Android</span>
+                            <span class="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">ML</span>
+                            <span class="px-2 py-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 rounded">Spring Boot</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-20 bg-white dark:bg-gray-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">Blog</h2>
+                <div class="w-20 h-1 bg-primary-500 mx-auto"></div>
+            </div>
+
+            <div class="max-w-2xl mx-auto text-center">
+                <div class="p-12 bg-gray-50 dark:bg-gray-700/50 rounded-2xl">
+                    <div class="w-16 h-16 bg-primary-100 dark:bg-primary-900/50 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-8 h-8 text-primary-600 dark:text-primary-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-3">Coming Soon</h3>
+                    <p class="text-gray-600 dark:text-gray-400">
+                        I'm working on articles about distributed systems, healthcare technology, and AI in healthcare. Stay tuned for insights from 12+ years of building scalable platforms.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50 dark:bg-gray-900">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-4">Get In Touch</h2>
+                <div class="w-20 h-1 bg-primary-500 mx-auto"></div>
+            </div>
+
+            <div class="max-w-xl mx-auto text-center">
+                <p class="text-lg text-gray-600 dark:text-gray-300 mb-8">
+                    I'm always interested in discussing healthcare technology, distributed systems, or new opportunities. Feel free to reach out.
+                </p>
+
+                <a href="mailto:gayalpravin777@gmail.com"
+                   class="inline-flex items-center gap-3 px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 text-lg font-medium rounded-xl hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    gayalpravin777@gmail.com
+                </a>
+
+                <div class="mt-8 text-gray-500 dark:text-gray-400">
+                    <p>Fairfax, VA</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-500 dark:text-gray-400 text-sm">
+                    &copy; 2025 Pravin Gayal. All rights reserved.
+                </p>
+                <div class="flex items-center gap-4 mt-4 md:mt-0">
+                    <a href="https://linkedin.com/in/pravin-gayal" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-primary-500 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/pravin-gayal" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-primary-500 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 p-3 bg-primary-500 text-white rounded-full shadow-lg opacity-0 invisible transition-all duration-300 hover:bg-primary-600">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+        </svg>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // Dark mode toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeToggleMobile = document.getElementById('theme-toggle-mobile');
+        const html = document.documentElement;
+
+        // Check for saved theme preference or default to system preference
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+
+        function toggleTheme() {
+            html.classList.toggle('dark');
+            localStorage.theme = html.classList.contains('dark') ? 'dark' : 'light';
+        }
+
+        themeToggle.addEventListener('click', toggleTheme);
+        themeToggleMobile.addEventListener('click', toggleTheme);
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when clicking a link
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
 </body>
-
 </html>
